@@ -50,9 +50,12 @@ def build_manifest() -> pd.DataFrame:
 
 
 def split_manifest(manifest: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    if abs((TRAIN_RATIO + VALIDATION_RATIO + TEST_RATIO) - 1.0) > 1e-9:
+        raise ValueError("Proporsi split harus berjumlah 1.0")
+
     train_df, temp_df = train_test_split(
         manifest,
-        test_size=VALIDATION_RATIO + TEST_RATIO,
+        test_size=1.0 - TRAIN_RATIO,
         random_state=RANDOM_STATE,
         stratify=manifest["label"],
     )
