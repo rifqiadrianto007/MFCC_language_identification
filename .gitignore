@@ -27,3 +27,6 @@ env/
 # OS files
 Thumbs.db
 .DS_Store
+
+# hasil visualisasi dan metrics
+results/
